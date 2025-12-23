@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <section class="contact">
+    <h1>Contact</h1>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+    <form method="post" class="contact-form">
+      <label>Name<input name="name" required /></label>
+      <label>Email<input name="email" type="email" required /></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn">Send</button>
+    </form>
+    <p style="margin-top: 1.2rem;">
+      <a class="btn-white"
+   href="{{ url_for('static', filename='files/Anaswara_Prasobh_ATS_Resume.pdf') }}"
+   download>
+  Download Resume
+</a>
+    </p>
+    <p>Or email me directly at <a href="mailto:{{ personal.email }}">{{ personal.email }}</a></p>
+  </section>
+{% endblock %}

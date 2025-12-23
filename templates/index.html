@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>{{ personal.name }}</h1>
+    <p class="lead">{{ personal.bio }}</p>
+    <p><a class="btn" href="/contact">Hire me</a></p>
+  </div>
+</section>
+
+<section class="about">
+  <h2>About Me</h2>
+
+  <div class="about-card">
+  <p>
+    I’m an MCA student at Rajagiri, with a strong interest in artificial intelligence and
+    software development. I enjoy building clean, efficient, and user-focused applications
+    that combine solid logic with practical design.
+  </p>
+
+  <p>
+    I work across both frontend and backend development, and I’m comfortable with multiple
+    programming languages, web frameworks, and databases. I enjoy solving problems, learning
+    new technologies, and turning ideas into functional software solutions.
+  </p>
+
+  <p>
+    I’m particularly interested in exploring how AI can be integrated into real-world
+    applications. Outside of coding, I value clarity, structure, and continuous improvement —
+    whether that means writing better code, learning design patterns, or understanding systems
+    more deeply.
+  </p>
+</div>
+</section>
+
+<section class="skills">
+  <h2>Skills</h2>
+
+  <div class="grid skills-grid">
+    <article class="card skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C">
+      <div class="card-body">
+        <h3>C</h3>
+      </div>
+    </article>
+
+    <article class="card skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java">
+      <div class="card-body">
+        <h3>Java</h3>
+      </div>
+    </article>
+
+    <article class="card skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+      <div class="card-body">
+        <h3>Python</h3>
+      </div>
+    </article>
+
+    <article class="card skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" alt="Flask">
+      <div class="card-body">
+        <h3>Flask</h3>
+      </div>
+    </article>
+
+    <article class="card skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="Django">
+      <div class="card-body">
+        <h3>Django</h3>
+      </div>
+    </article>
+
+    <article class="card skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+      <div class="card-body">
+        <h3>JavaScript</h3>
+      </div>
+    </article>
+
+    <article class="card skill-card">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP">
+      <div class="card-body">
+        <h3>PHP</h3>
+      </div>
+    </article>
+    <article class="card skill-card">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++">
+  <div class="card-body">
+    <h3>C++</h3>
+  </div>
+</article>
+  </div>
+</section>
+
+  <section class="projects" id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+      {% for p in projects %}
+      <article class="card">
+        <img src="{{ p.image }}" alt="{{ p.title }}">
+        <div class="card-body">
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.description }}</p>
+          <div class="tags">
+            {% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}
+          </div>
+          <p class="card-actions">
+            {% if p.url %}
+              <a class="button-outline" href="{{ p.url }}" target="_blank">View</a>
+            {% else %}
+              <a class="button-outline" href="/project/{{ p.slug }}">Details</a>
+            {% endif %}
+          </p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+{% endblock %}
